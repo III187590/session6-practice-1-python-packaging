@@ -5,9 +5,11 @@ This script demonstrates how to use the simple_nn_utseus package to build and
 train a neural network on the MNIST dataset. It also prints the final test
 accuracy on the held-out test set.
 
-Run from the package root after installing the package (``pip install -e .``):
+Run from the practice-1-with-python-packaging folder (after installing the
+package with ``pip install -e .`` or directly, since the package directory is
+in the working directory):
 
-    python examples/train_mnist_example.py
+    python train_mnist_example.py
 """
 
 from pathlib import Path

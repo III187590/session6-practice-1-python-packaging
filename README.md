@@ -17,10 +17,10 @@ modern `pyproject.toml` configuration.
 - Utility helpers for reproducibility and architecture summaries
 - Type hints (`py.typed`) and a pytest test suite
 
-## Package structure
+## Project structure
 
 ```text
-simple_nn_utseus/
+practice-1-with-python-packaging/
 ├── simple_nn_utseus/              # Main package directory
 │   ├── __init__.py                # Package-level API (exports public interface)
 │   ├── py.typed                   # PEP 561 type hints marker
@@ -50,8 +50,11 @@ simple_nn_utseus/
 │   ├── test_training.py
 │   ├── test_data.py
 │   └── test_losses.py
-├── examples/                      # Example usage scripts
-│   └── train_mnist_example.py
+├── verify_installation.py         # Installation check script
+├── import-examples.py             # Import styles demonstration
+├── train_mnist_example.py         # Complete MNIST training example
+├── mnist_train.csv                # Training data
+├── mnist_test.csv                 # Test data
 ├── README.md                      # Package documentation
 ├── LICENSE                        # MIT license
 ├── pyproject.toml                 # Modern packaging configuration
@@ -62,31 +65,49 @@ simple_nn_utseus/
 
 Requires Python 3.8 or newer.
 
+Run the following commands from the `practice-1-with-python-packaging` folder:
+
+```bash
+python -m venv .venv
+source .venv/bin/activate          # Windows: .venv\Scripts\activate
+python -m pip install --upgrade pip
+```
+
 ### Editable install (for development)
 
 ```bash
-cd simple_nn_utseus
-pip install -e .
+python -m pip install -e .
 ```
 
-Editable mode (`-e`) links the installed package to the source directory, so
-
-changes to the code take effect immediately without reinstalling.
+Editable mode (`-e`) links the installed package to the source directory so
+changes to the code take effect immediately without reinstalling. It requires
+pip 21.3 or newer (upgrade pip first if you get an editable-mode error).
 
 ### Install development dependencies
 
 ```bash
-pip install -e ".[dev]"
+python -m pip install -e ".[dev]"
 ```
 
 ### Verify the installation
 
-```python
-import simple_nn_utseus
-print(simple_nn_utseus.__version__)  # 0.1.0
+```bash
+python verify_installation.py
+python import-examples.py
+```
 
-from simple_nn_utseus import Dense, ReLU, load_mnist_from_csv
-print("Successfully imported!")
+Expected output of `verify_installation.py`:
+
+```text
+0.1.0
+Successfully imported!
+```
+
+You can also import directly in an interactive Python session:
+
+```python
+from simple_nn_utseus import Dense, ReLU
+from simple_nn_utseus.layers.activation import ReLU
 ```
 
 ## Quick start
@@ -123,11 +144,12 @@ history = train_network(
 To run the complete example (including test-set evaluation):
 
 ```bash
-python examples/train_mnist_example.py
+python train_mnist_example.py
 ```
 
-The example searches the current working directory, `examples/`, the package
-root and its parent for `mnist_train.csv` / `mnist_test.csv`.
+The example searches the current working directory, its own directory and
+parent directories for `mnist_train.csv` / `mnist_test.csv`, so it works from
+the `practice-1-with-python-packaging` folder.
 
 ## Public API
 
